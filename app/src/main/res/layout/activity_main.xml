@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Título -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Registro de Personas - Aeropuerto"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textAlignment="center"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Check de Nacionalidad -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿Cuál es su nacionalidad?"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroupNacionalidad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/radioGuatemala"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Guatemala" />
+
+            <RadioButton
+                android:id="@+id/radioEstadosUnidos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Estados Unidos" />
+
+            <RadioButton
+                android:id="@+id/radioOtroPais"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Otro país" />
+        </RadioGroup>
+
+        <!-- Campo para especificar otro país -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layoutOtroPais"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextOtroPais"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Especifique su país" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@android:color/darker_gray"
+            android:layout_marginVertical="16dp" />
+
+        <!-- Campos del formulario -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Datos Personales"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Nombre" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextApellido"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Apellido" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Sexo -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sexo"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroupSexo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp">
+
+            <RadioButton
+                android:id="@+id/radioMasculino"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Masculino"
+                android:layout_marginEnd="32dp" />
+
+            <RadioButton
+                android:id="@+id/radioFemenino"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Femenino" />
+        </RadioGroup>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@android:color/darker_gray"
+            android:layout_marginVertical="16dp" />
+
+        <!-- Botón para guardar datos básicos (Guatemala/Estados Unidos) -->
+        <Button
+            android:id="@+id/btnGuardarBasico"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardar Registro"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            android:backgroundTint="@android:color/holo_green_dark" />
+
+        <!-- Sección de biometría -->
+        <TextView
+            android:id="@+id/textViewBiometria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Captura Biométrica"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/layoutBiometria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnHuellaDigital"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Capturar Huella Digital"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/btnReconocimientoFacial"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Reconocimiento Facial"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/btnTomarFoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tomar Fotografía (Respaldo)"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Botones alternativos -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Controles Manuales (Alternativo)"
+                android:textSize="14sp"
+                android:textStyle="italic"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnComenzar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Comenzar"
+                    android:layout_marginEnd="8dp" />
+
+                <Button
+                    android:id="@+id/btnFinalizar"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Finalizar"
+                    android:enabled="false"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Cronómetro -->
+        <TextView
+            android:id="@+id/textViewCronometro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tiempo: 0.0 segundos"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textAlignment="center"
+            android:layout_marginVertical="16dp"
+            android:visibility="gone" />
+
+        <!-- Resultado final -->
+        <TextView
+            android:id="@+id/textViewResultado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textAlignment="center"
+            android:layout_marginTop="16dp"
+            android:visibility="gone" />
+
+        <!-- Botón para nuevo registro -->
+        <Button
+            android:id="@+id/btnNuevoRegistro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nuevo Registro"
+            android:layout_marginTop="16dp"
+            android:visibility="gone" />
+
+        <!-- Botón para ver registros -->
+        <Button
+            android:id="@+id/btnVerRegistros"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ver Registros Guardados"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@android:color/holo_blue_dark" />
+
+    </LinearLayout>
+</ScrollView>
